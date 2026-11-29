@@ -80,22 +80,22 @@
     "baldosa": 1.241
   },
   "globalPerspective": {
-    "lines": 44,
+    "lines": 49,
     "vanishingPoint": [
-      791.66,
-      2272.64
+      790.64,
+      2270.42
     ],
-    "meanAngleDeg": 0.715,
-    "maxErrorPx": 85.0,
-    "meanAngleAgainstCalibrationDeg": 0.495,
+    "meanAngleDeg": 0.75,
+    "maxErrorPx": 83.21,
+    "meanAngleAgainstCalibrationDeg": 0.496,
     "leaveOneOutCovariancePx2": [
       [
-        0.529,
-        -0.32
+        0.443,
+        -0.29
       ],
       [
-        -0.32,
-        0.822
+        -0.29,
+        0.75
       ]
     ]
   },
@@ -141,22 +141,22 @@
       ]
     },
     "logia": {
-      "lines": 5,
+      "lines": 10,
       "vanishingPoint": [
-        774.18,
-        2264.16
+        809.15,
+        2223.03
       ],
-      "meanAngleDeg": 0.149,
-      "maxErrorPx": 11.12,
-      "meanAngleAgainstCalibrationDeg": 0.599,
+      "meanAngleDeg": 0.234,
+      "maxErrorPx": 30.57,
+      "meanAngleAgainstCalibrationDeg": 0.55,
       "leaveOneOutCovariancePx2": [
         [
-          3284.646,
-          -3580.493
+          55.007,
+          -79.198
         ],
         [
-          -3580.493,
-          3923.711
+          -79.198,
+          121.592
         ]
       ]
     },

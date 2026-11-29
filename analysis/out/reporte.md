@@ -18,10 +18,10 @@ Las 33 rectas de referencia calibran el visor. El ajuste global ampliado incluye
 
 | Zona | Rectas | Fuga local (px) | Error angular medio (°) | Error máximo (px) | Ángulo medio frente a la calibración (°) |
 | --- | ---: | --- | ---: | ---: | ---: |
-| global ampliado | 44 | (791.66; 2272.64) | 0.715 | 85.00 | 0.495 |
+| global ampliado | 49 | (790.64; 2270.42) | 0.750 | 83.21 | 0.496 |
 | calle izquierda | 9 | (801.15; 2311.56) | 0.071 | 4.59 | 0.128 |
 | fachada maria | 20 | (778.03; 2307.87) | 0.242 | 12.07 | 0.343 |
-| logia | 5 | (774.18; 2264.16) | 0.149 | 11.12 | 0.599 |
+| logia | 10 | (809.15; 2223.03) | 0.234 | 30.57 | 0.550 |
 | cuarto maria | 6 | (811.91; 2263.97) | 0.525 | 29.40 | 0.722 |
 | piso | 4 | (793.98; 2121.02) | 0.657 | 36.23 | 1.613 |
 
