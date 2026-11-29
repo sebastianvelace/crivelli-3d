@@ -20,7 +20,9 @@ export const PRESETS = [
   { name: 'Gabriel, arrodillado', kind: 'supuesto', assumedHeight: 1.20, a: ['gabriel', [620, 2530]], b: ['gabriel', [620, 3600]] },
   { name: 'Fraile, de pie', kind: 'supuesto', assumedHeight: 1.65, a: ['fraile', [425, 2255]], b: ['fraile', [420, 2655]] },
   { name: 'Hombre del manto dorado, de pie', kind: 'prediccion', a: ['hombre_dorado', [905, 2115]], b: ['hombre_dorado', [905, 2462]] },
-  { name: 'Profundidad del cuarto de María', kind: 'prediccion', a: ['cuarto_piso', [2200, 3860]], b: ['cuarto_piso', [2200, 3262]] },
+  // Orthogonal along the ceiling (both pixels lie on one ray toward the vanishing point),
+  // from the facade edge to the back wall, so the segment is pure depth.
+  { name: 'Profundidad del cuarto de María', kind: 'prediccion', a: ['cuarto_techo', [2552, 1740]], b: ['cuarto_techo', [1824, 1965]] },
   { name: 'Alto del techo del cuarto', kind: 'prediccion', a: ['fachada_maria', [2200, 1740]], b: ['fachada_maria', [2200, 3890]] },
   { name: 'Puente sobre la plataforma', kind: 'prediccion', a: ['arco_fondo', [700, 1294]], b: ['arco_fondo', [700, 2425]] },
 ];

@@ -115,7 +115,7 @@ Es la idea central de la *single view metrology* de Criminisi: cada clic es un r
 | Gabriel, arrodillado | 1,23 m |
 | Fraile, de pie | 1,63 m |
 | Hombre del manto dorado, de pie (a 12 m del ojo) | 1,83 m |
-| Profundidad del cuarto de María | 1,57 m |
+| Profundidad del cuarto de María (ortogonal por el techo) | 1,50 m |
 | Alto del techo del cuarto | 2,03 m |
 | Puente sobre la plataforma | 7,23 m |
 
@@ -165,7 +165,7 @@ Todas son reproducciones de dominio público (Wikimedia Commons).
 | Andrea Mantegna | *La agonía en el huerto* | Hacia 1455–1456 | The National Gallery, Londres | [Mantegna, Andrea - Agony in the Garden - National Gallery, London.jpg](https://commons.wikimedia.org/wiki/File:Mantegna,_Andrea_-_Agony_in_the_Garden_-_National_Gallery,_London.jpg) |
 | Antonello da Messina | *San Jerónimo en su estudio* | Hacia 1475 | The National Gallery, Londres · NG1418 | [Antonello da Messina - St Jerome in his study - National Gallery London.jpg](https://commons.wikimedia.org/wiki/File:Antonello_da_Messina_-_St_Jerome_in_his_study_-_National_Gallery_London.jpg) |
 | Duccio di Buoninsegna | *La Última Cena (reverso de la Maestà)* | 1308–1311 | Museo dell'Opera del Duomo, Siena | [Duccio di Buoninsegna - Last Supper - WGA06786.jpg](https://commons.wikimedia.org/wiki/File:Duccio_di_Buoninsegna_-_Last_Supper_-_WGA06786.jpg) |
-| Carlo Crivelli | *Retablo Demidoff* | sin fecha indicada | The National Gallery, Londres | [Carlo Crivelli 005.jpg](https://commons.wikimedia.org/wiki/File:Carlo_Crivelli_005.jpg) |
+| Carlo Crivelli | *Retablo Demidoff* | 1476 | The National Gallery, Londres · NG788 | [Carlo Crivelli 005.jpg](https://commons.wikimedia.org/wiki/File:Carlo_Crivelli_005.jpg) |
 | Cima da Conegliano | *La incredulidad de santo Tomás* | 1502–1504 | The National Gallery, Londres · NG816 | [Cima da Conegliano London NG Incredulita STommaso 1504.jpg](https://commons.wikimedia.org/wiki/File:Cima_da_Conegliano_London_NG_Incredulita_STommaso_1504.jpg) |
 | Andrea Mantegna | *La Virgen con el Niño, la Magdalena y san Juan Bautista* | Hacia 1490–1505 | The National Gallery, Londres · NG274 | [Andrea Mantegna 107.jpg](https://commons.wikimedia.org/wiki/File:Andrea_Mantegna_107.jpg) |
 
@@ -327,7 +327,7 @@ Las cuatro diagonales dan una focal de **2266,45 ± 71,16 px** (media y desviaci
 3. **Alturas de las figuras:** el fraile del fondo mide 1,65 m (con gorro) y Gabriel arrodillado, 1,20 m. Fijan la escala.
 4. **Escalones:** se modelan como un solo plano frontal (la contrahuella) más una plataforma horizontal. La altura que resulta, ≈ 0,6 m para tres escalones, es razonable.
 5. **Pared del fondo de la logia:** se estima a 0,71 m detrás de la fachada mediante la homografía del techo. Los laterales, la repisa y la separación de los objetos se infieren de su apoyo y oclusión en la pintura.
-6. **Cuarto de María:** el techo se ancla en el borde superior de la puerta (sobre la fachada) y la pared del fondo, en la línea donde termina el techo. El cuarto resulta de ≈ 1,4 m de fondo y ≈ 2 m de alto.
+6. **Cuarto de María:** el techo se ancla en el borde superior de la puerta (sobre la fachada) y la pared del fondo, en la línea donde termina el techo. El cuarto resulta de ≈ 1,5 m de fondo (de la fachada, a 2,136 m del ojo, a la pared del fondo, a 3,640 m) y ≈ 2 m de alto.
 7. **Paredes laterales:** la pintura no es perfectamente coherente. El muro derecho no sigue exactamente una sola recta hacia el punto de fuga a lo largo de toda la calle, así que tomamos la base cercana, la más nítida. Por eso al caminar aparecen algunas juntas.
 8. **Lo que no se modela:** las cornisas y los relieves conservan su representación plana, y la torre lejana va pintada sobre el fondo del cielo. Las figuras son cartones frontales recortados con polígonos trazados a mano.
 9. **Profundidad del fondo:** el cielo y la ciudad lejana están en un plano a 70 m. Cualquier valor grande da la misma vista desde el ojo.

@@ -68,7 +68,7 @@ export const GALLERY_WORKS = [
   {
     id: 'crivelli-demidoff', file: 'crivelli-demidoff.webp', size: [1557, 1600], width: 1.4,
     wall: 'right', along: 6.1, author: 'Carlo Crivelli', title: 'Retablo Demidoff',
-    details: ['The National Gallery, Londres', 'Escala de exhibición aproximada'],
+    details: ['1476', 'The National Gallery, Londres · NG788', 'Escala de exhibición aproximada'],
     commons: 'Carlo Crivelli 005.jpg',
   },
   {

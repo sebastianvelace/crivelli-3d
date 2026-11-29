@@ -28,7 +28,7 @@ const STOPS = [
     pos: [0.7, 1.45, -1.45], look: [1.75, 1.25, -3.1], fov: 58, travel: 3, hold: 3,
   },
   { caption: 'Vuelves al ojo: el espacio vuelve a ser la pintura.', pose: 'eye', travel: 3, hold: 2 },
-  { caption: 'En el Sidereus Nuncius (1610), Galileo estimó la altura de las montañas lunares a partir de la longitud de sus sombras en el terminador.', pose: 'eye', hold: 6 },
+  { caption: 'En el Sidereus Nuncius (1610), Galileo estimó la altura de las montañas lunares midiendo cuánto se apartan del terminador sus cimas ya iluminadas.', pose: 'eye', hold: 6 },
   { caption: 'En su carta a Lodovico Cigoli (1612), Galileo habla de cómo la pintura hace ver relieve sobre una superficie plana. Cigoli, pintor amigo, puso una Luna manchada a los pies de María en Santa Maria Maggiore. La analogía: leer profundidad en una imagen plana y tratar la sombra como información.', pose: 'eye', hold: 9 },
   { caption: 'La maqueta deja ver la caja de la logia, la columna, el arco y el fondo de la calle.', pose: 'model', exterior: true, travel: 4, hold: 4 },
 ];
