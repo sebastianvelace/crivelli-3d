@@ -62,13 +62,30 @@ class LoggiaTest(unittest.TestCase):
         self.assertAlmostEqual(result['backDepth'], 2.845, delta=0.001)
 
 
+class LoggiaPlanesTest(unittest.TestCase):
+    """Some loggia planes are stored as fixed numbers in scene.json; they must match the measurement."""
+
+    def test_fixed_loggia_planes_follow_the_calibration(self):
+        loggia = geometry.measure_loggia(load('analysis/data/lines.json'), load('public/data/calibration.json'))
+        planes = {el['id']: el['plane'] for el in load('public/data/scene.json')['elements']}
+        self.assertAlmostEqual(planes['logia_fondo']['depth'], loggia['backDepth'], delta=0.001)
+        self.assertAlmostEqual(planes['logia_casetones']['y'], loggia['ceilingY'], delta=0.001)
+        # The cage, pots and bar are placed relative to the facade edge.
+        for element in ('logia_barra', 'logia_jaula', 'logia_maceta_izquierda', 'logia_maceta_derecha'):
+            offset = planes[element]['depth'] - loggia['frontDepth']
+            self.assertLess(abs(offset), 0.15, f'{element} is {offset:.3f} m from the facade')
+            self.assertAlmostEqual(offset * 1000, round(offset * 1000), delta=1e-6,
+                                   msg=f'{element} is not a whole-millimetre offset from the facade')
+
+
 class ReadmeGeneratedTest(unittest.TestCase):
     def test_generated_fragments_are_up_to_date(self):
         """README tables and paragraphs between generated markers must match calibration.json."""
         readme = (ROOT / 'README.md').read_text(encoding='utf-8')
         expected = readme_generated.render(load('public/data/calibration.json'), load('analysis/data/lines.json'))
         found = readme_generated.read_blocks(readme)
-        self.assertEqual(set(found), set(expected), 'README is missing a generated marker')
+        missing = set(expected) - set(found)
+        self.assertFalse(missing, f'README is missing generated markers: {missing}')
         for name, table in expected.items():
             self.assertEqual(found[name], table, f'README fragment "{name}" is stale: run `python analysis/geometry.py`')
 

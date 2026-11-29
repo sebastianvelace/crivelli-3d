@@ -315,6 +315,12 @@ def calibrate(data):
     calib['viewingDistanceCmRange'] = [round((f - focal_std) * px_cm, 1), round((f + focal_std) * px_cm, 1)]
     # La razón pie–horizonte / pie–cabeza cancela f para esta estimación.
     calib['eyeHeightFocalRangeM'] = [calib['eyeHeightM']] * 2
+    # Incertidumbre del punto de fuga por jackknife (omitir una recta cada vez):
+    # var = (n - 1) / n · Σ (θ_i − θ̄)², que es (n − 1)² / n veces la covarianza muestral.
+    n = baseline_count
+    leave_one_out = np.array([vanishing_point(segments[:i] + segments[i + 1:n])[0] for i in range(n)])
+    jackknife = np.cov(leave_one_out.T) * (n - 1) ** 2 / n
+    calib['vanishingPointJackknifeCovPx2'] = jackknife.round(3).tolist()
     calib['eyeHeightByMethodM'] = {
         'fraile': round(eye[0], 3),
         'gabriel': round(eye[1], 3),

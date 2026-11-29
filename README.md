@@ -51,9 +51,10 @@ Genera `dist/` con rutas relativas (`base: './'`), así que sirve igual en **Git
 ```bash
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python analysis/geometry.py
+node analysis/sensitivity.mjs
 ```
 
-Lee `analysis/data/lines.json` y escribe `public/data/calibration.json`, `docs/01_lineas_de_fuga.jpg`, `docs/02_planta_rectificada.png` y `analysis/out/reporte.md`. Si marcas líneas nuevas con `marcador.html`, exporta el JSON, reemplaza `analysis/data/lines.json` y vuelve a ejecutar el script.
+Lee `analysis/data/lines.json` y escribe `public/data/calibration.json`, `docs/01_lineas_de_fuga.jpg`, `docs/02_planta_rectificada.png` y `analysis/out/reporte.md`. Si marcas líneas nuevas con `marcador.html`, exporta el JSON, reemplaza `analysis/data/lines.json` y vuelve a ejecutar el script. Después, `sensitivity.mjs` propaga la incertidumbre de la calibración a las mediciones sugeridas y escribe `analysis/out/sensibilidad.json` y su sección del README.
 
 ### Pruebas de regresión
 
@@ -351,6 +352,30 @@ Las cuatro diagonales dan una focal de **2266,45 ± 71,16 px** (media y desviaci
 
 ![Ortogonales y ajustes por zonas](docs/16_consistencia_por_zonas.png)
 
+## Sensibilidad de la escala y la focal
+
+<!-- BEGIN generated:sensitivity-text -->
+La calibración tiene tres fuentes de incertidumbre: el punto de fuga (desviación jackknife de 5,2 px en x y 6,3 px en y sobre las 33 rectas), la focal (error estándar de 35,6 px entre las cuatro diagonales) y las alturas supuestas del fraile (±7 cm) y de Gabriel (±5 cm). `analysis/sensitivity.mjs` las propaga a las mediciones sugeridas reconstruyendo la escena del visor: primero una por una (±1 desviación) y después juntas, con 4000 muestras de Monte Carlo (semilla 1486). Con las tres fuentes, la altura del ojo queda entre 1,42 y 1,61 m y la distancia de observación, entre 107,3 y 114,4 cm.
+<!-- END generated:sensitivity-text -->
+
+<!-- BEGIN generated:sensitivity -->
+| Medición | Nominal | Intervalo del 95 % | Focal (±35,6 px) | Horizonte (±6,3 px) | Alturas (±7 y ±5 cm) | Con baldosa de 29,2 cm |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| Ancho de una baldosa | 36 cm | 34 cm – 38 cm | 0 % | ±0,7 % | ±4,2 % | 30 cm |
+| Ancho de la calle | 2,30 m | 2,17 m – 2,44 m | 0 % | ±0,1 % | ±4,2 % | 1,89 m |
+| La Virgen, arrodillada | 1,22 m | 1,15 m – 1,29 m | 0 % | ±0,7 % | ±4,2 % | 1,00 m |
+| Gabriel, arrodillado | 1,23 m | 1,16 m – 1,30 m | 0 % | ±0,6 % | ±4,2 % | 1,01 m |
+| Fraile, de pie | 1,63 m | 1,54 m – 1,73 m | 0 % | ±0,6 % | ±4,2 % | 1,34 m |
+| Hombre del manto dorado, de pie | 1,83 m | 1,72 m – 1,94 m | 0 % | ±1,2 % | ±4,2 % | 1,50 m |
+| Profundidad del cuarto de María | 1,50 m | 1,38 m – 1,65 m | ±1,6 % | ±3,2 % | ±4,2 % | 1,23 m |
+| Alto del techo del cuarto | 2,03 m | 1,91 m – 2,15 m | 0 % | ±0,7 % | ±4,2 % | 1,66 m |
+| Puente sobre la plataforma | 7,23 m | 6,74 m – 7,76 m | 0 % | ±2,0 % | ±4,2 % | 5,93 m |
+<!-- END generated:sensitivity -->
+
+Las columnas de la focal, el horizonte y las alturas muestran el cambio máximo al mover solo esa fuente ±1 desviación. La última columna repite la medición con la escala de la baldosa de medio *braccio* en vez de las figuras.
+
+Los resultados siguen la geometría de la cámara. La focal solo mueve las profundidades: un ancho o una altura sobre un plano frontal vale (Δu o Δv) · D / f, y D también es proporcional a f, así que f se cancela. Las alturas supuestas mueven todas las mediciones en la misma proporción, porque fijan la escala. El horizonte pesa más en las profundidades, como la del cuarto, y en lo que queda cerca de la línea del horizonte, como el puente y el hombre del manto dorado. La fuente dominante es la escala: el supuesto de las alturas de las figuras importa más que la imprecisión de la perspectiva, y elegir la baldosa de medio *braccio* cambia todo un 18 %.
+
 ## Supuestos y decisiones
 
 1. **Un único punto de fuga para el visor.** La calle y la fachada tienen fugas cercanas. La logia, el cuarto y el piso se apartan del ajuste de referencia en los valores indicados en la sección de consistencia.
@@ -375,6 +400,7 @@ analysis/
   marcador.html / .js         herramienta para marcar líneas sobre la pintura
   out/reporte.md              resumen numérico
   readme_generated.py         tablas y párrafos del README generados desde la calibración
+  sensitivity.mjs             sensibilidad de las mediciones a la focal, el horizonte y la escala
   scene3d.py                  la geometría de la escena en Python (igual que pictureSpace.js)
   infer.py                    modo inferido: z-buffer, texturas planas, regla de baldosas e inpainting
   segment.py                  siluetas de las figuras con GrabCut
@@ -410,7 +436,6 @@ RESENA.md                     reseña de una página (objetivo y relación con G
 
 - Cerrar el cuarto de María con caras laterales.
 - Dar grosor a pilastras y cornisas.
-- Explorar la sensibilidad a la escala y la distancia focal.
 
 ---
 

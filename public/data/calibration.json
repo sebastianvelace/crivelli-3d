@@ -74,6 +74,16 @@
     1.513,
     1.513
   ],
+  "vanishingPointJackknifeCovPx2": [
+    [
+      26.755,
+      -18.764
+    ],
+    [
+      -18.764,
+      40.109
+    ]
+  ],
   "eyeHeightByMethodM": {
     "fraile": 1.529,
     "gabriel": 1.497,
