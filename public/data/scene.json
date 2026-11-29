@@ -3084,16 +3084,16 @@
           1949
         ],
         [
-          2554,
-          2882
+          2556,
+          3226
         ],
         [
-          1834,
-          2874
+          1836,
+          3226
         ]
       ],
       "evidence": "measured",
-      "note": "Línea donde termina el techo de vigas.",
+      "note": "Línea donde termina el techo de vigas. Baja hasta v = 3226, donde corta el piso y = 0; el frente del banco y de la cama queda pintado sobre este plano.",
       "fill": "inpaint",
       "silhouette": "manual"
     },
@@ -3107,12 +3107,12 @@
       },
       "polygon": [
         [
-          1832,
-          2872
+          1836,
+          3226
         ],
         [
-          2552,
-          2881
+          2556,
+          3226
         ],
         [
           2562,
@@ -3124,7 +3124,7 @@
         ]
       ],
       "evidence": "measured",
-      "note": "Plano y = 0.",
+      "note": "Plano y = 0, desde el umbral hasta la pared del fondo (v = 3226).",
       "fill": "inpaint",
       "silhouette": "manual"
     },

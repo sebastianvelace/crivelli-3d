@@ -236,37 +236,37 @@
  "cuarto_fondo": {
   "bounds": [
    1.6666899107941322,
-   0.5529876393706518,
-   2.831207648473622,
+   0.0004440507337626354,
+   2.8344201111982557,
    2.059632657223564
   ],
   "size": [
    256,
-   331
+   453
   ],
-  "seenFraction": 0.88,
+  "seenFraction": 0.696,
   "method": "neighbor",
   "owner": 14,
-  "meanColor": "#684d2d",
-  "backColor": "#564025",
+  "meanColor": "#674c2b",
+  "backColor": "#553f24",
   "file": "textures/cuarto_fondo.jpg"
  },
  "cuarto_piso": {
   "bounds": [
    1.0876904598678254,
-   -5.835044326844542,
-   4.46445049272642,
+   -3.6415118193016736,
+   2.83525223005692,
    -2.342820049464364
   ],
   "size": [
-   742,
-   768
+   384,
+   285
   ],
-  "seenFraction": 0.211,
+  "seenFraction": 0.093,
   "method": "neighbor",
   "owner": 15,
-  "meanColor": "#5d3f1a",
-  "backColor": "#4d3416",
+  "meanColor": "#583c21",
+  "backColor": "#49311c",
   "file": "textures/cuarto_piso.jpg"
  },
  "fraile": {
