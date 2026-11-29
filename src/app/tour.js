@@ -33,6 +33,7 @@ const STOPS = [
   { caption: 'La maqueta deja ver la caja de la logia, la columna, el arco y el fondo de la calle.', pose: 'model', exterior: true, travel: 4, hold: 4 },
 ];
 
+export const TOUR_STOPS = STOPS.length;
 export const TOUR_SECONDS = STOPS.reduce((total, { travel = 0, hold }) => total + travel + hold, 0);
 
 export function createTour(viewer, measure, onUpdate) {

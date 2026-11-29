@@ -30,7 +30,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-import readme_tables
+import readme_generated
 from floor_plan import draw_floor_plan
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -209,7 +209,7 @@ def main():
     plan.save(ROOT / 'public/data/planta.png')
     write_report(calib)
     readme = ROOT / 'README.md'
-    readme.write_text(readme_tables.update(readme.read_text(encoding='utf-8'), calib, data), encoding='utf-8')
+    readme.write_text(readme_generated.update(readme.read_text(encoding='utf-8'), calib, data), encoding='utf-8')
     print(json.dumps(calib, indent=2, ensure_ascii=False))
 
 

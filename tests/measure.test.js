@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { PictureSpace, resolvePlanes } from '../src/core/pictureSpace.js';
 import { PRESETS } from '../src/app/measure.js';
+import { TOUR_SECONDS, TOUR_STOPS } from '../src/app/tour.js';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const calibration = JSON.parse(read('public/data/calibration.json'));
@@ -97,4 +98,37 @@ test('every element lifts all its vertices', () => {
       assert.ok(space.intersect(u, v, plane), `${el.id}: vertex (${u}, ${v}) misses its plane`);
     }
   }
+});
+
+// --- Figures quoted in README prose that come from the scene and the presets ---
+
+const readme = read('README.md');
+const es = (value, decimals) => value.toFixed(decimals).replace('.', ',');
+const presetLength = (name) => measure(PRESETS.find((preset) => preset.name === name)).length;
+const depthOf = (id) => -planes.get(id).c;
+const expectInReadme = (text) => assert.ok(readme.includes(text), `README should contain «${text}»`);
+
+test('README prose quotes the predicted measurements', () => {
+  expectInReadme(`La baldosa de ${Math.round(presetLength('Ancho de una baldosa') * 100)} cm es una **predicción**`);
+  expectInReadme(`María (${es(presetLength('La Virgen, arrodillada'), 2)} m de rodillas)`);
+  expectInReadme(`El hombre del manto dorado (${es(presetLength('Hombre del manto dorado, de pie'), 2)} m)`);
+  const hombre = PRESETS.find((preset) => preset.name.startsWith('Hombre del manto dorado'));
+  expectInReadme(`(a ${Math.round(depthOf(hombre.a[0]))} m del ojo)`);
+});
+
+test("README prose quotes the scene's planes", () => {
+  expectInReadme(`≈ ${es(planes.get('plataforma').c, 1)} m para tres escalones`);
+  expectInReadme(`se estima a ${es(depthOf('logia_fondo') - depthOf('fachada_maria'), 2)} m detrás de la fachada`);
+  const front = depthOf('fachada_maria');
+  const back = depthOf('cuarto_fondo');
+  expectInReadme(`≈ ${es(back - front, 1)} m de fondo (de la fachada, a ${es(front, 3)} m del ojo, a la pared del fondo, a ${es(back, 3)} m)`);
+  const floorEnd = Math.min(...elements.get('cuarto_piso').polygon.map(([, v]) => v));
+  expectInReadme(`(v = ${floorEnd} px)`);
+  const offsets = ['balcon_figuras', 'nino'].map((id) => -elements.get(id).plane.offset);
+  assert.equal(new Set(offsets).size, 1, 'balcony figures share one offset');
+  expectInReadme(`las figuras se adelantaron ${es(offsets[0], 1)} m`);
+});
+
+test('README quotes the guided tour length', () => {
+  expectInReadme(`${TOUR_STOPS} paradas en ${TOUR_SECONDS} s de reproducción`);
 });

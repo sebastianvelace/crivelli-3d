@@ -62,7 +62,7 @@ npm test            # escena y mediciones sugeridas (node:test)
 npm run test:py     # calibración y logia (unittest)
 ```
 
-`npm test` comprueba que cada medición sugerida mida sobre el eje que declara (`axis`: x ancho, y alto, z profundidad), que la tabla de mediciones de este README coincida con lo calculado y que el piso del cuarto de María cierre contra su pared del fondo. `npm run test:py` comprueba que `calibration.json` sea exactamente lo que produce `geometry.py` a partir de `lines.json`: si se marcan líneas nuevas y no se regenera, la prueba falla. También comprueba las tablas de resultados, consistencia por zonas y validación cruzada de este README: están entre marcas `<!-- BEGIN generated:… -->` y las reescribe `geometry.py`, así que no se editan a mano.
+`npm test` comprueba que cada medición sugerida mida sobre el eje que declara (`axis`: x ancho, y alto, z profundidad), que la tabla de mediciones de este README coincida con lo calculado y que el piso del cuarto de María cierre contra su pared del fondo. `npm run test:py` comprueba que `calibration.json` sea exactamente lo que produce `geometry.py` a partir de `lines.json`: si se marcan líneas nuevas y no se regenera, la prueba falla. También comprueba las tablas y los párrafos de este README que salen de la calibración (resultados, validación cruzada, museo, logia, consistencia por zonas y focal): están entre marcas `<!-- BEGIN generated:… -->` y las reescribe `geometry.py`, así que no se editan a mano.
 
 ### Repetir el modo inferido
 
@@ -140,12 +140,16 @@ Las etiquetas muestran las alturas **supuestas** para fijar la escala (fraile de
 | Baldosa de 29,2 cm, medio *braccio* florentino | 1,241 m |
 <!-- END generated:scale -->
 
+<!-- BEGIN generated:scale-text -->
 Las dos referencias humanas difieren en 3,2 cm y su media de **1,513 m** fija la escala del visor. Con medio *braccio*, la altura baja alrededor de un **18 %**, por lo que la escala absoluta es sensible al tamaño supuesto de la baldosa. Las tres estimaciones comparten el horizonte. María (1,22 m de rodillas) es una predicción condicionada a la escala. El hombre del manto dorado (1,83 m) y el fraile son personas distintas. La evidencia de inconsistencia geométrica está en la dispersión de las líneas de fuga.
+<!-- END generated:scale-text -->
 
 
 ### El museo y la ventana de Alberti (`src/scene/museum.js`)
 
+<!-- BEGIN generated:museum-text -->
 El cuadro de la sala funciona como la ventana de Alberti calculada. El visor conserva un ancho de calibración de 146,5 cm, una distancia de 111 cm al ojo y un punto de fuga a 1,51 m de altura. Por eso el piso de la sala es el mismo plano que el piso de la calle pintada, y la base del cuadro queda a unos 56 cm del suelo. Al llegar al ojo se oculta la cédula y el cuadro se abre. La placa de latón y el anillo señalan el punto en el piso. La maqueta conserva la línea vertical auxiliar y la esfera para leer la altura del ojo respecto del suelo.
+<!-- END generated:museum-text -->
 
 Un portal de stencil restringe el dibujo de la calle al interior del marco cuando se mira desde la sala. Al caminar, los límites amortiguan el movimiento hacia las paredes. El marco permite cruzar en ambos sentidos una vez abierto y el paso sobre los escalones del fondo eleva al visitante hasta la plataforma. El umbral entre el marco y el piso pintado y las continuaciones de la calle se ven desde el interior. En órbita y maqueta se ocultan la sala, el portal y las continuaciones.
 
@@ -256,7 +260,9 @@ Una figura vertical de altura h, parada sobre el piso a profundidad D, cumple
 
 y dividiendo, **Hc = h · (v_pie − cy) / (v_pie − v_cabeza)**, que no depende ni de D ni de f.
 
+<!-- BEGIN generated:figures-text -->
 **Supuestos:** el fraile del fondo mide 1,65 m con gorro y Gabriel arrodillado, 1,20 m. Los dos dan casi lo mismo (1,53 y 1,50 m).
+<!-- END generated:figures-text -->
 
 Toda la escena hereda esta escala: con una sola vista, las longitudes absolutas solo se conocen salvo un factor, y ese factor lo fija Hc.
 
@@ -282,7 +288,9 @@ Un punto del piso (X, 0, −D) se proyecta en u = cx + fX/D, v = cy + f·Hc/D. E
       [1]   [ 0    1    0   ] [1]
 ```
 
+<!-- BEGIN generated:plan-text -->
 La [planta rectificada](docs/02_planta_rectificada.png) aplica H en una cuadrícula de 1 m. Muestrea únicamente el piso a altura cero visible desde el ojo, entre 1,5 m y el arco, con X entre −3 y 4 m. El gris claro marca las superficies sin dato de piso visible. Las huellas de los muros provienen de los planos de la escena, y los puntos de las figuras representan el centro en planta de sus regiones de interés. El cono indica el campo horizontal del cuadro. La comprobación por DLT usa 11 esquinas de baldosas y difiere de la homografía analítica en 8 px RMS.
+<!-- END generated:plan-text -->
 
 ### 8. Construcción de la escena (*Tour Into the Picture*)
 
@@ -304,9 +312,11 @@ Desde cualquier punto de vista, el mapa de proyección determina qué superficie
 
 ### La logia y la columna de la esquina
 
+<!-- BEGIN generated:loggia-text -->
 La profundidad de la logia **medida sobre la pintura es de 0,71 m**, condicionada a la escala del visor. Con la homografía del piso, el pie de la columna en (1556, 3890) px fija la arista de la fachada a 2,136 m del ojo. A partir de las marcas de la cornisa frontal, el techo se sitúa a 3,637 m sobre el piso. La homografía horizontal a esa altura rectifica los encuentros de los casetones con el fondo y sitúa ese muro a 2,845 m del ojo.
 
 El [marcador](http://localhost:5173/analysis/marcador.html) permite enfocar la logia y revisar las cinco ortogonales añadidas. El ajuste de las diez líneas de la zona da una fuga en (809,1; 2223,0) px, con un residuo RMS de 14,6 px. Queda a 63,8 px de la fuga global, por lo que los 0,71 m son una estimación en el modelo de un punto. La medición se reproduce con `python analysis/geometry.py --logia`.
+<!-- END generated:loggia-text -->
 
 La columna tiene caras frontal y lateral. En la logia, los casetones y el muro del fondo tienen máscaras de lo visible y contornos físicos que se encuentran en 3D. Los pilares quedan en la fachada. Las macetas y la jaula tienen sus propios recortes y profundidades estimadas. Los laterales, la repisa y las continuaciones de la calle se identifican como inferidos. La escena conserva íntegros los 21 elementos ajenos a la corrección de los cuatro contornos editados.
 
@@ -316,7 +326,9 @@ La columna tiene caras frontal y lateral. En la logia, los casetones y el muro d
 
 ## Consistencia de la perspectiva
 
+<!-- BEGIN generated:zones-text -->
 Las 33 ortogonales originales calibran el visor. Hay 16 segmentos adicionales en la mitad derecha, diez en la logia y seis en el cuarto. El ajuste global ampliado usa las 49 marcas. Los errores se calculan respecto del punto ajustado de cada fila.
+<!-- END generated:zones-text -->
 
 <!-- BEGIN generated:consistency -->
 | Zona | Rectas | Punto de fuga (px) | Error angular medio | Error máximo (px) |
@@ -329,9 +341,13 @@ Las 33 ortogonales originales calibran el visor. Hay 16 segmentos adicionales en
 | Piso | 4 | (793,98; 2121,02) | 0,657° | 36,23 |
 <!-- END generated:consistency -->
 
+<!-- BEGIN generated:zones-detail-text -->
 La calle izquierda y la fachada convergen localmente entre 2308 y 2312 px de altura en la imagen. La logia converge en 2223 px, el cuarto en 2264 px y las cuatro juntas del piso en 2121 px, con más dispersión. Cada elipse muestra la sensibilidad al retirar una recta del ajuste de su zona.
+<!-- END generated:zones-detail-text -->
 
+<!-- BEGIN generated:focal-text -->
 Las cuatro diagonales dan una focal de **2266,45 ± 71,16 px** (media y desviación estándar muestral). Ese margen da **107,3–114,3 cm** de distancia de observación. La altura de **1,513 m** calculada a partir de las figuras queda fija al variar solo la focal, porque esta se cancela en la razón de alturas.
+<!-- END generated:focal-text -->
 
 ![Ortogonales y ajustes por zonas](docs/16_consistencia_por_zonas.png)
 
@@ -358,7 +374,7 @@ analysis/
   geometry.py                 punto de fuga, distancia, altura del ojo, homografía y planta
   marcador.html / .js         herramienta para marcar líneas sobre la pintura
   out/reporte.md              resumen numérico
-  readme_tables.py            tablas del README generadas desde calibration.json
+  readme_generated.py         tablas y párrafos del README generados desde la calibración
   scene3d.py                  la geometría de la escena en Python (igual que pictureSpace.js)
   infer.py                    modo inferido: z-buffer, texturas planas, regla de baldosas e inpainting
   segment.py                  siluetas de las figuras con GrabCut
