@@ -55,6 +55,15 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 Lee `analysis/data/lines.json` y escribe `public/data/calibration.json`, `docs/01_lineas_de_fuga.jpg`, `docs/02_planta_rectificada.png` y `analysis/out/reporte.md`. Si marcas líneas nuevas con `marcador.html`, exporta el JSON, reemplaza `analysis/data/lines.json` y vuelve a ejecutar el script.
 
+### Pruebas de regresión
+
+```bash
+npm test            # escena y mediciones sugeridas (node:test)
+npm run test:py     # calibración y logia (unittest)
+```
+
+`npm test` comprueba que cada medición sugerida mida sobre el eje que declara (`axis`: x ancho, y alto, z profundidad), que la tabla de mediciones de este README coincida con lo calculado y que el piso del cuarto de María cierre contra su pared del fondo. `npm run test:py` comprueba que `calibration.json` sea exactamente lo que produce `geometry.py` a partir de `lines.json`: si se marcan líneas nuevas y no se regenera, la prueba falla.
+
 ### Repetir el modo inferido
 
 ```bash
@@ -365,6 +374,9 @@ src/
   scene/museum.js             sala de museo con el cuadro como ventana de Alberti
   scene/gallery.js            obras decorativas, marcos, cédulas y focos de la galería
   main.js, style.css, viewer.css   portada, controles del visor y superposiciones HTML
+tests/
+  test_geometry.py            calibración regenerada, logia y reporte
+  measure.test.js             mediciones sugeridas, tabla del README y cierre del cuarto
 docs/                         capturas para la presentación
 RESENA.md                     reseña de una página (objetivo y relación con Galileo)
 ```

@@ -194,8 +194,28 @@ def apply_h(H, pts):
 
 def main():
     data = json.loads(LINES.read_text(encoding="utf-8"))
-    W, Himg = data["image"]["width"], data["image"]["height"]
     img_path = ROOT / data["image"]["file"]
+    calib, H_analytic = calibrate(data)
+    if 'zones' in calib:
+        draw_zone_figure(img_path, data, calib)
+    out = ROOT / "public" / "data" / "calibration.json"
+    out.write_text(json.dumps(calib, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    draw_lines_figure(img_path, data, calib)
+    scene = json.loads((ROOT / 'public/data/scene.json').read_text(encoding='utf-8'))
+    plan = draw_floor_plan(img_path, H_analytic, calib, scene['elements'], font)
+    plan.save(ROOT / 'docs/02_planta_rectificada.png')
+    plan.save(ROOT / 'public/data/planta.png')
+    write_report(calib)
+    print(json.dumps(calib, indent=2, ensure_ascii=False))
+
+
+def calibrate(data):
+    """Calcula la calibración a partir de las líneas marcadas, sin escribir archivos.
+
+    Devuelve el diccionario de calibration.json y la homografía analítica del piso.
+    """
+    W, Himg = data["image"]["width"], data["image"]["height"]
 
     # 1) Punto de fuga central ------------------------------------------------
     segments = data['orthogonals']
@@ -308,17 +328,7 @@ def main():
             if len(selected) >= 2 else {'lines': len(selected)}
             for zone, selected in by_zone.items()
         }
-        draw_zone_figure(img_path, data, calib)
-    out = ROOT / "public" / "data" / "calibration.json"
-    out.write_text(json.dumps(calib, indent=2, ensure_ascii=False), encoding="utf-8")
-
-    draw_lines_figure(img_path, data, calib)
-    scene = json.loads((ROOT / 'public/data/scene.json').read_text(encoding='utf-8'))
-    plan = draw_floor_plan(img_path, H_analytic, calib, scene['elements'], font)
-    plan.save(ROOT / 'docs/02_planta_rectificada.png')
-    plan.save(ROOT / 'public/data/planta.png')
-    write_report(calib)
-    print(json.dumps(calib, indent=2, ensure_ascii=False))
+    return calib, H_analytic
 
 
 # ---------------------------------------------------------------------------
