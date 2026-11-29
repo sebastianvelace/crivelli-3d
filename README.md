@@ -62,7 +62,7 @@ npm test            # escena y mediciones sugeridas (node:test)
 npm run test:py     # calibración y logia (unittest)
 ```
 
-`npm test` comprueba que cada medición sugerida mida sobre el eje que declara (`axis`: x ancho, y alto, z profundidad), que la tabla de mediciones de este README coincida con lo calculado y que el piso del cuarto de María cierre contra su pared del fondo. `npm run test:py` comprueba que `calibration.json` sea exactamente lo que produce `geometry.py` a partir de `lines.json`: si se marcan líneas nuevas y no se regenera, la prueba falla. También comprueba las tablas y los párrafos de este README que salen de la calibración (resultados, validación cruzada, museo, logia, consistencia por zonas y focal): están entre marcas `<!-- BEGIN generated:… -->` y las reescribe `geometry.py`, así que no se editan a mano.
+`npm test` comprueba que cada medición sugerida mida sobre el eje que declara (`axis`: x ancho, y alto, z profundidad), que la tabla de mediciones de este README coincida con lo calculado y que el piso del cuarto de María cierre contra su pared del fondo. `npm run test:py` comprueba que `calibration.json` sea exactamente lo que produce `geometry.py` a partir de `lines.json`: si se marcan líneas nuevas y no se regenera, la prueba falla. También comprueba las tablas y los párrafos de este README que salen de la calibración (resultados, validación cruzada, museo, logia, consistencia por zonas y focal): están entre marcas `<!-- BEGIN generated:… -->` y las reescribe `geometry.py`, así que no se editan a mano. Las cifras de `RESENA.md` (rectas, error angular, error máximo, distancia de observación y altura del ojo) también se comprueban contra la calibración.
 
 ### Repetir el modo inferido
 

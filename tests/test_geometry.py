@@ -105,6 +105,48 @@ class ReadmeProseTest(unittest.TestCase):
         self.assertQuoted(f'(entre {min(sizes)} y {max(sizes)} vértices por figura)')
 
 
+class ResenaTest(unittest.TestCase):
+    """Figures and data claims in RESENA.md must follow the calibration."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.text = (ROOT / 'RESENA.md').read_text(encoding='utf-8')
+        cls.calib = load('public/data/calibration.json')
+        cls.data = load('analysis/data/lines.json')
+        count = cls.calib['linesUsed']
+        cls.segments = cls.data['orthogonals'][:count]
+        cls.zones = cls.data['orthogonalZones'][:count]
+        distances, angles = geometry.vanishing_errors(cls.segments, cls.calib['vanishingPoint'])
+        cls.distances, cls.angles = distances, angles
+
+    def assertQuoted(self, text):
+        self.assertIn(text, self.text, f'RESENA should contain «{text}»')
+
+    def test_calibration_lines_and_angle(self):
+        count = self.calib['linesUsed']
+        self.assertQuoted(f'Se marcaron {count} líneas')
+        mean = readme_generated.num(self.calib['perspectiveErrorMeanDeg'], 2)
+        self.assertQuoted(f'En las {count} líneas de la calibración, la desviación angular media es de {mean}°')
+
+    def test_worst_line_is_a_floor_joint(self):
+        """«Algunas juntas de las baldosas ... pasan hasta a N px del punto de fuga»."""
+        worst = int(self.distances.argmax())
+        self.assertEqual(self.zones[worst], 'piso', 'the line farthest from the vanishing point is not a floor joint')
+        self.assertQuoted(f'pasan hasta a {self.calib["perspectiveErrorMaxPx"]:.0f} px del punto de fuga')
+
+    def test_architecture_is_more_consistent_than_floor(self):
+        floor = [a for a, zone in zip(self.angles, self.zones) if zone == 'piso']
+        architecture = [a for a, zone in zip(self.angles, self.zones) if zone != 'piso']
+        self.assertGreater(sum(floor) / len(floor), sum(architecture) / len(architecture))
+        self.assertQuoted('Las rectas arquitectónicas de esa muestra son más consistentes que las del piso')
+
+    def test_viewing_distance_and_eye_height(self):
+        self.assertQuoted(f'pararse a unos {self.calib["viewingDistanceCm"]:.0f} cm del panel')
+        figures = readme_generated.word(len(self.data['figures']))
+        height = readme_generated.num(self.calib['eyeHeightM'], 1)
+        self.assertQuoted(f'Con alturas supuestas para {figures} figuras se estimó que el ojo está a unos {height} m')
+
+
 class ReportTest(unittest.TestCase):
     def test_report_matches_calibration(self):
         """reporte.md is generated from calibration.json; both must agree on the line counts."""
