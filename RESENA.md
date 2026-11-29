@@ -11,7 +11,7 @@ Mostrar que una pintura renacentista en perspectiva no es solo una imagen: es un
 1. Se marcaron 33 líneas que fugan hacia el fondo y se calculó su punto de fuga por **mínimos cuadrados** (coordenadas homogéneas y descomposición SVD). En las 33 líneas de la calibración, la desviación angular media es de 0,44°. Algunas juntas de las baldosas del primer plano pasan hasta a 89 px del punto de fuga. Las rectas arquitectónicas de esa muestra son más consistentes que las del piso.
 2. Con las diagonales de las baldosas (los **puntos de distancia** de la *costruzione legittima* de Alberti) se obtuvo la distancia del ojo al cuadro. En el museo equivale a pararse a unos 111 cm del panel. Con alturas supuestas para dos figuras se estimó que el ojo está a unos 1,5 m.
 3. Con una **homografía** se «enderezó» el piso y se obtuvo la planta de la calle vista desde arriba.
-4. Se construyó la escena en three.js. Cada plano (piso, fachadas, techos) y cada figura (como un cartón recortado) recibe su trozo de la pintura por **proyección de texturas** desde el ojo. Lo que el pintor nunca mostró aparece en un color neutro.
+4. Se construyó la escena en three.js. Cada plano (piso, fachadas, techos) y cada figura (como un cartón recortado) recibe su trozo de la pintura por **proyección de texturas** desde el ojo. Lo que el pintor nunca mostró se completa, por defecto, con colores de las regiones vecinas; el modo «Fiel al cuadro» deja esos huecos a la vista.
 
 ## Relación con Galileo
 
