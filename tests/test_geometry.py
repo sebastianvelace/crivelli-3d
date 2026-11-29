@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'analysis'))
 
 import geometry  # noqa: E402
+import readme_tables  # noqa: E402
 
 
 def load(path):
@@ -59,6 +60,17 @@ class LoggiaTest(unittest.TestCase):
         self.assertAlmostEqual(result['depth'], 0.709, delta=0.001)
         self.assertAlmostEqual(result['ceilingY'], 3.637, delta=0.001)
         self.assertAlmostEqual(result['backDepth'], 2.845, delta=0.001)
+
+
+class ReadmeTablesTest(unittest.TestCase):
+    def test_generated_tables_are_up_to_date(self):
+        """The README tables between generated markers must match calibration.json."""
+        readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+        expected = readme_tables.render(load('public/data/calibration.json'), load('analysis/data/lines.json'))
+        found = readme_tables.read_blocks(readme)
+        self.assertEqual(set(found), set(expected), 'README is missing a generated table marker')
+        for name, table in expected.items():
+            self.assertEqual(found[name], table, f'README table "{name}" is stale: run `python analysis/geometry.py`')
 
 
 class ReportTest(unittest.TestCase):

@@ -62,7 +62,7 @@ npm test            # escena y mediciones sugeridas (node:test)
 npm run test:py     # calibración y logia (unittest)
 ```
 
-`npm test` comprueba que cada medición sugerida mida sobre el eje que declara (`axis`: x ancho, y alto, z profundidad), que la tabla de mediciones de este README coincida con lo calculado y que el piso del cuarto de María cierre contra su pared del fondo. `npm run test:py` comprueba que `calibration.json` sea exactamente lo que produce `geometry.py` a partir de `lines.json`: si se marcan líneas nuevas y no se regenera, la prueba falla.
+`npm test` comprueba que cada medición sugerida mida sobre el eje que declara (`axis`: x ancho, y alto, z profundidad), que la tabla de mediciones de este README coincida con lo calculado y que el piso del cuarto de María cierre contra su pared del fondo. `npm run test:py` comprueba que `calibration.json` sea exactamente lo que produce `geometry.py` a partir de `lines.json`: si se marcan líneas nuevas y no se regenera, la prueba falla. También comprueba las tablas de resultados, consistencia por zonas y validación cruzada de este README: están entre marcas `<!-- BEGIN generated:… -->` y las reescribe `geometry.py`, así que no se editan a mano.
 
 ### Repetir el modo inferido
 
@@ -132,11 +132,13 @@ Las etiquetas muestran las alturas **supuestas** para fijar la escala (fraile de
 
 ## Validación cruzada
 
+<!-- BEGIN generated:scale -->
 | Referencia métrica | Altura del ojo |
 | --- | ---: |
 | Fraile de pie, 1,65 m | 1,529 m |
 | Gabriel arrodillado, 1,20 m | 1,497 m |
 | Baldosa de 29,2 cm, medio *braccio* florentino | 1,241 m |
+<!-- END generated:scale -->
 
 Las dos referencias humanas difieren en 3,2 cm y su media de **1,513 m** fija la escala del visor. Con medio *braccio*, la altura baja alrededor de un **18 %**, por lo que la escala absoluta es sensible al tamaño supuesto de la baldosa. Las tres estimaciones comparten el horizonte. María (1,22 m de rodillas) es una predicción condicionada a la escala. El hombre del manto dorado (1,83 m) y el fraile son personas distintas. La evidencia de inconsistencia geométrica está en la dispersión de las líneas de fuga.
 
@@ -195,6 +197,7 @@ Todas son reproducciones de dominio público (Wikimedia Commons).
 
 ## Resultados
 
+<!-- BEGIN generated:results -->
 | Magnitud | Valor |
 | --- | --- |
 | Punto de fuga central | (791,4; 2284,3) px |
@@ -205,6 +208,7 @@ Todas son reproducciones de dominio público (Wikimedia Commons).
 | Campo visual | 63° horizontal × 86° vertical |
 | Tamaño de la baldosa | ≈ 36 cm |
 | Homografía del piso | la DLT reproyecta con 5,7 px RMS y difiere de la analítica en 8,0 px |
+<!-- END generated:results -->
 
 
 | | |
@@ -314,6 +318,7 @@ La columna tiene caras frontal y lateral. En la logia, los casetones y el muro d
 
 Las 33 ortogonales originales calibran el visor. Hay 16 segmentos adicionales en la mitad derecha, diez en la logia y seis en el cuarto. El ajuste global ampliado usa las 49 marcas. Los errores se calculan respecto del punto ajustado de cada fila.
 
+<!-- BEGIN generated:consistency -->
 | Zona | Rectas | Punto de fuga (px) | Error angular medio | Error máximo (px) |
 | --- | ---: | --- | ---: | ---: |
 | Global ampliado | 49 | (790,64; 2270,42) | 0,750° | 83,21 |
@@ -322,6 +327,7 @@ Las 33 ortogonales originales calibran el visor. Hay 16 segmentos adicionales en
 | Logia | 10 | (809,15; 2223,03) | 0,234° | 30,57 |
 | Cuarto de María | 6 | (811,91; 2263,97) | 0,525° | 29,40 |
 | Piso | 4 | (793,98; 2121,02) | 0,657° | 36,23 |
+<!-- END generated:consistency -->
 
 La calle izquierda y la fachada convergen localmente entre 2308 y 2312 px de altura en la imagen. La logia converge en 2223 px, el cuarto en 2264 px y las cuatro juntas del piso en 2121 px, con más dispersión. Cada elipse muestra la sensibilidad al retirar una recta del ajuste de su zona.
 
@@ -352,6 +358,7 @@ analysis/
   geometry.py                 punto de fuga, distancia, altura del ojo, homografía y planta
   marcador.html / .js         herramienta para marcar líneas sobre la pintura
   out/reporte.md              resumen numérico
+  readme_tables.py            tablas del README generadas desde calibration.json
   scene3d.py                  la geometría de la escena en Python (igual que pictureSpace.js)
   infer.py                    modo inferido: z-buffer, texturas planas, regla de baldosas e inpainting
   segment.py                  siluetas de las figuras con GrabCut
